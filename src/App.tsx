@@ -61,7 +61,8 @@ function Overview() {
 
       <h3 className="font-bold mt-4 mb-2">Запуск</h3>
       <ol className="list-decimal list-inside text-xs">
-        <li>Открыть java-project в IntelliJ IDEA</li>
+        <li>Скачать проект и распаковать</li>
+        <li>Открыть папку backend/ в IntelliJ IDEA</li>
         <li>Создать БД: createdb library_db</li>
         <li>Указать пароль в application.properties</li>
         <li>Запустить LibraryApplication.java</li>

@@ -6,7 +6,7 @@
 
 1. Создать БД: `createdb library_db`
 2. Указать пароль в `src/main/resources/application.properties`
-3. Запустить `LibraryApplication.java`
+3. Запустить `LibraryApplication.java` в IntelliJ IDEA
 
 ## Структура БД
 
