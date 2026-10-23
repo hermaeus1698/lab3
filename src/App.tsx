@@ -3,11 +3,15 @@ import SchemaView from './components/SchemaView';
 import BusinessOps from './components/BusinessOps';
 import ApiCollection from './components/ApiCollection';
 import ReadmeView from './components/ReadmeView';
+import ProjectStructure from './components/ProjectStructure';
+import CodeViewer from './components/CodeViewer';
 
-type Tab = 'overview' | 'schema' | 'operations' | 'api' | 'readme';
+type Tab = 'overview' | 'project' | 'code' | 'schema' | 'operations' | 'api' | 'readme';
 
 const tabs: { id: Tab; label: string; icon: string }[] = [
   { id: 'overview', label: 'Обзор', icon: '🏠' },
+  { id: 'project', label: 'Java-проект', icon: '📂' },
+  { id: 'code', label: 'Исходный код', icon: '💻' },
   { id: 'schema', label: 'Схема БД', icon: '🗃' },
   { id: 'operations', label: 'Бизнес-операции', icon: '⚡' },
   { id: 'api', label: 'API коллекция', icon: '🔌' },
@@ -22,14 +26,21 @@ function Overview() {
         <h1 className="text-3xl md:text-4xl font-bold mb-3">📚 Library Management System</h1>
         <p className="text-lg text-indigo-100 max-w-2xl">
           Система управления библиотекой с реляционной базой данных, REST API и бизнес-операциями.
-          Демонстрация работы с PostgreSQL, связями между таблицами и сложной бизнес-логикой.
+          Готовый Java/Spring Boot проект для открытия в IntelliJ IDEA 2026.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
+          <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">Java 17</span>
+          <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">Spring Boot 3.3</span>
           <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">PostgreSQL</span>
-          <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">Spring Boot</span>
-          <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">REST API</span>
+          <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">Maven</span>
           <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">6 таблиц</span>
           <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">5 бизнес-операций</span>
+        </div>
+        <div className="mt-6 bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+          <p className="text-sm text-indigo-100">
+            <strong>🚀 Готово для IntelliJ IDEA:</strong> Папка <code className="bg-white/20 px-2 py-0.5 rounded">java-project</code> содержит полный Maven-проект. 
+            Откройте в IDEA → File → Open → выберите папку.
+          </p>
         </div>
       </div>
 
@@ -224,6 +235,8 @@ export default function App() {
       {/* Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {activeTab === 'overview' && <Overview />}
+        {activeTab === 'project' && <ProjectStructure />}
+        {activeTab === 'code' && <CodeViewer />}
         {activeTab === 'schema' && <SchemaView />}
         {activeTab === 'operations' && <BusinessOps />}
         {activeTab === 'api' && <ApiCollection />}

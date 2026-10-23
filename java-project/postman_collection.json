@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "Library Management API",
+    "description": "REST API для системы управления библиотекой",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Авторы (CRUD)",
+      "item": [
+        {
+          "name": "Получить всех авторов",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/authors"
+          }
+        },
+        {
+          "name": "Получить автора по ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/authors/1"
+          }
+        },
+        {
+          "name": "Создать автора",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/authors",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Антон Чехов\",\n  \"birthYear\": 1860,\n  \"country\": \"Россия\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Обновить автора",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/authors/1",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ф.М. Достоевский\",\n  \"birthYear\": 1821,\n  \"country\": \"Российская империя\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Удалить автора",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/authors/6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Категории (CRUD)",
+      "item": [
+        {
+          "name": "Получить все категории",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "Создать категорию",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/categories",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Детектив\",\n  \"description\": \"Детективная литература\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Книги (CRUD)",
+      "item": [
+        {
+          "name": "Получить все книги",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Получить книгу по ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books/1"
+          }
+        },
+        {
+          "name": "Создать книгу",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/books",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Братья Карамазовы\",\n  \"authorId\": 1,\n  \"categoryId\": 1,\n  \"isbn\": \"978-5-389-04927-3\",\n  \"yearPublished\": 1880,\n  \"totalCopies\": 3,\n  \"availableCopies\": 3\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Читатели (CRUD)",
+      "item": [
+        {
+          "name": "Получить всех читателей",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/readers"
+          }
+        },
+        {
+          "name": "Зарегистрировать читателя",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/readers",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Олег\",\n  \"lastName\": \"Новиков\",\n  \"email\": \"oleg@mail.ru\",\n  \"phone\": \"+7-900-444-5566\",\n  \"registrationDate\": \"2025-02-20\",\n  \"maxBooksAllowed\": 5,\n  \"rating\": 50\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "⭐ Бизнес-операции",
+      "item": [
+        {
+          "name": "1. Выдать книгу",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/operations/issue",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"readerId\": 1,\n  \"bookId\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Вернуть книгу",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/operations/return",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"loanId\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "3. Забронировать книгу",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/operations/reserve",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"readerId\": 3,\n  \"bookId\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "4. Продлить выдачу",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/operations/renew",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"loanId\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "5. Заблокировать читателя",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/operations/block-reader",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"readerId\": 2\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
