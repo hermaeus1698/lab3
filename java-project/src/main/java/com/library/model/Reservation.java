@@ -1,36 +1,40 @@
 package com.library.model;
 
 import jakarta.persistence.*;
-import lombok.*;
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "reservations")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Reservation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "reader_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "reader_id")
     private Reader reader;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "book_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "book_id")
     private Book book;
 
-    @Column(name = "reservation_date", nullable = false)
     private LocalDate reservationDate;
-
-    @Column(name = "expiry_date", nullable = false)
     private LocalDate expiryDate;
+    private String status;
 
-    @Column(name = "status", nullable = false, length = 20)
-    private String status; // active, fulfilled, expired, cancelled
+    public Reservation() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Reader getReader() { return reader; }
+    public void setReader(Reader reader) { this.reader = reader; }
+    public Book getBook() { return book; }
+    public void setBook(Book book) { this.book = book; }
+    public LocalDate getReservationDate() { return reservationDate; }
+    public void setReservationDate(LocalDate reservationDate) { this.reservationDate = reservationDate; }
+    public LocalDate getExpiryDate() { return expiryDate; }
+    public void setExpiryDate(LocalDate expiryDate) { this.expiryDate = expiryDate; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 }

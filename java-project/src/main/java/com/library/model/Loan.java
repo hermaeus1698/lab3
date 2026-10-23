@@ -1,46 +1,50 @@
 package com.library.model;
 
 import jakarta.persistence.*;
-import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "loans")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Loan {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "reader_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "reader_id")
     private Reader reader;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "book_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "book_id")
     private Book book;
 
-    @Column(name = "loan_date", nullable = false)
     private LocalDate loanDate;
-
-    @Column(name = "due_date", nullable = false)
     private LocalDate dueDate;
-
-    @Column(name = "return_date")
     private LocalDate returnDate;
-
-    @Column(name = "status", nullable = false, length = 20)
-    private String status; // active, returned, overdue
-
-    @Column(name = "fine_amount", nullable = false, precision = 10, scale = 2)
+    private String status;
     private BigDecimal fineAmount;
-
-    @Column(name = "renewal_count", nullable = false)
     private Integer renewalCount;
+
+    public Loan() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Reader getReader() { return reader; }
+    public void setReader(Reader reader) { this.reader = reader; }
+    public Book getBook() { return book; }
+    public void setBook(Book book) { this.book = book; }
+    public LocalDate getLoanDate() { return loanDate; }
+    public void setLoanDate(LocalDate loanDate) { this.loanDate = loanDate; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public LocalDate getReturnDate() { return returnDate; }
+    public void setReturnDate(LocalDate returnDate) { this.returnDate = returnDate; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public BigDecimal getFineAmount() { return fineAmount; }
+    public void setFineAmount(BigDecimal fineAmount) { this.fineAmount = fineAmount; }
+    public Integer getRenewalCount() { return renewalCount; }
+    public void setRenewalCount(Integer renewalCount) { this.renewalCount = renewalCount; }
 }
