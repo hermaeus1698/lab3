@@ -7,7 +7,6 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "loans")
 public class Loan {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,7 +27,6 @@ public class Loan {
     private Integer renewalCount;
 
     public Loan() {}
-
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Reader getReader() { return reader; }

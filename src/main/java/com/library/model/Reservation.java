@@ -6,7 +6,6 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "reservations")
 public class Reservation {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,7 +23,6 @@ public class Reservation {
     private String status;
 
     public Reservation() {}
-
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Reader getReader() { return reader; }
