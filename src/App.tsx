@@ -211,7 +211,7 @@ function OperationsDemo() {
       fine: 0,
     };
     setLoans([...loans, newLoan]);
-    addLog(`✅ Выдана "${book.title}" читателю ${reader.name}. Срок до ${newLoan.dueDate}`);
+    addLog(` Выдана "${book.title}" читателю ${reader.name}. Срок до ${newLoan.dueDate}`);
   };
 
   // Бизнес-операция 2: Вернуть книгу
@@ -240,9 +240,9 @@ function OperationsDemo() {
     setReaders(readers.map(r => r.id === loan.readerId ? { ...r, rating: Math.min(100, Math.max(0, r.rating + ratingChange)) } : r));
 
     if (fine > 0) {
-      addLog(`✅ Возвращена "${book.title}" с опозданием на ${daysOverdue} дн. Штраф: ${fine}₽. Рейтинг ${reader.name}: ${ratingChange}`);
+      addLog(` Возвращена "${book.title}" с опозданием на ${daysOverdue} дн. Штраф: ${fine}₽. Рейтинг ${reader.name}: ${ratingChange}`);
     } else {
-      addLog(`✅ Возвращена "${book.title}" вовремя. Рейтинг ${reader.name}: +5`);
+      addLog(` Возвращена "${book.title}" вовремя. Рейтинг ${reader.name}: +5`);
     }
   };
 
@@ -265,7 +265,7 @@ function OperationsDemo() {
       status: 'active',
     };
     setReservations([...reservations, newRes]);
-    addLog(`✅ Забронирована "${book.title}" для ${reader.name} до ${newRes.expiryDate}`);
+    addLog(` Забронирована "${book.title}" для ${reader.name} до ${newRes.expiryDate}`);
   };
 
   // Бизнес-операция 4: Продлить выдачу
@@ -274,19 +274,19 @@ function OperationsDemo() {
     if (!loan) return;
 
     if (loan.status !== 'active') {
-      addLog(`❌ Ошибка: можно продлить только активную выдачу`);
+      addLog(` Ошибка: можно продлить только активную выдачу`);
       return;
     }
 
     const hasReservation = reservations.some(r => r.bookId === loan.bookId && r.status === 'active');
     if (hasReservation) {
-      addLog(`❌ Ошибка: на книгу есть бронирования`);
+      addLog(` Ошибка: на книгу есть бронирования`);
       return;
     }
 
     const newDueDate = new Date(new Date(loan.dueDate).getTime() + 14 * 86400000).toISOString().split('T')[0];
     setLoans(loans.map(l => l.id === selectedLoan ? { ...l, dueDate: newDueDate } : l));
-    addLog(`✅ Выдача продлена до ${newDueDate}`);
+    addLog(` Выдача продлена до ${newDueDate}`);
   };
 
   // Бизнес-операция 5: Заблокировать читателя
@@ -296,7 +296,7 @@ function OperationsDemo() {
 
     const activeLoans = loans.filter(l => l.readerId === selectedReader && l.status === 'active');
     if (activeLoans.length === 0) {
-      addLog(`❌ Ошибка: у ${reader.name} нет активных выдач`);
+      addLog(` Ошибка: у ${reader.name} нет активных выдач`);
       return;
     }
 
@@ -304,7 +304,7 @@ function OperationsDemo() {
     setLoans(loans.map(l => l.readerId === selectedReader && l.status === 'active' ? { ...l, status: 'overdue' } : l));
     setReservations(reservations.map(r => r.readerId === selectedReader && r.status === 'active' ? { ...r, status: 'cancelled' } : r));
     
-    addLog(`✅ Читатель ${reader.name} заблокирован. Все выдачи → overdue, брони отменены`);
+    addLog(` Читатель ${reader.name} заблокирован. Все выдачи → overdue, брони отменены`);
   };
 
   return (
@@ -440,12 +440,12 @@ function OperationsDemo() {
         </div>
 
         <div className="flex gap-2 flex-wrap">
-          <button onClick={issueBook} className="px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700">1. Выдать книгу</button>
-          <button onClick={returnBook} className="px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">2. Вернуть книгу</button>
-          <button onClick={reserveBook} className="px-3 py-1 bg-purple-600 text-white text-xs rounded hover:bg-purple-700">3. Забронировать</button>
-          <button onClick={renewLoan} className="px-3 py-1 bg-yellow-600 text-white text-xs rounded hover:bg-yellow-700">4. Продлить</button>
-          <button onClick={blockReader} className="px-3 py-1 bg-red-600 text-white text-xs rounded hover:bg-red-700">5. Заблокировать</button>
-          <button onClick={reset} className="px-3 py-1 bg-gray-500 text-white text-xs rounded hover:bg-gray-600">Сброс</button>
+          <button className="border border-gray-400 px-4 py-2 rounded bg-white text-gray-700 hover:bg-gray-100">1. Выдать книгу</button>
+          <button className="border border-gray-400 px-4 py-2 rounded bg-white text-gray-700 hover:bg-gray-100">2. Вернуть книгу</button>
+          <button className="border border-gray-400 px-4 py-2 rounded bg-white text-gray-700 hover:bg-gray-100">3. Забронировать</button>
+          <button className="border border-gray-400 px-4 py-2 rounded bg-white text-gray-700 hover:bg-gray-100">4. Продлить</button>
+          <button className="border border-gray-400 px-4 py-2 rounded bg-white text-gray-700 hover:bg-gray-100">5. Заблокировать</button>
+          <button className="border border-gray-400 px-4 py-2 rounded bg-white text-gray-700 hover:bg-gray-100">6. Сброс</button>
         </div>
       </div>
 
